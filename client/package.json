@@ -26,13 +26,12 @@
   ],
   "scripts": {
     "setup": "yarn install",
-    "dev": "vite",
+    "dev": "node init && vite",
     "test": "cross-env NODE_ENV=test jest",
-  
     "precopy": "rimraf ../server/build/client && mkdir -p -v ../server/build/client",
     "copy": "cp -v -r dist/* ../server/build/client/",
     "prettier": "prettier --no-config --write ./dist/*.html",
-    "build:jamstack": "webpack --env prod --env jamstack",
+    "build:jamstack": "node init && webpack --env prod --env jamstack",
     "postbuild:jamstack": "yarn postbuild:prod",
     "benchmark:SSR": "cross-env TS_NODE_PROJECT=tsconfig.ssr.json node -r ts-node/register -r tsconfig-paths/register src/utils/postprocess/postProcess.ts"
   },
